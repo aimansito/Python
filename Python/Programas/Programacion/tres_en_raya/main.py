@@ -46,6 +46,7 @@ def mostrar_tablero(tablero):
     linea = f" {fila+1}"
 
     for columna in range(tamanio):
+      linea += f"{simbolo_ficha(tablero[fila][columna])}"
       if columna < tamanio -1:
         linea += "|"
 
@@ -91,10 +92,9 @@ def hay_ganador(tablero):
 
 def juego_terminado(tablero):
   for fila in tablero:
-    for fila in tablero:
-      #Si en esta fila queda alguna casilla vacía, el tablero no está lleno
-      if VACIO in fila:
-        return False
+    #Si en esta fila queda alguna casilla vacía, el tablero no está lleno
+    if VACIO in fila:
+      return False
     return True 
 
 def es_numero(texto):
@@ -107,8 +107,8 @@ def es_numero(texto):
     #Si no está entre '0' y '9' no es un dígito
     if caracter < "0" or caracter > "9":
       return False
-    #Todos los caracteres eran digitos
-    return True
+  #Todos los caracteres eran digitos
+  return True
 
 def pedir_numero(mensaje, minimo, maximo):
   #Mostramos el mensaje y leemos lo que escribe el usuario, quitando espacios de los lados
@@ -125,20 +125,70 @@ def pedir_numero(mensaje, minimo, maximo):
 
 #Pide un número entero entre mínimo y máximo (ambos incluidos) y lo vuelve a pedir hasta que sea correcto
 def pedirNombre(mensaje):
-  nombre = input(mensaje)
-
-  while len(nombre) == 0 :
-    print("El nombre no puede estar vacio.")
-    print(mensaje)
-
-  return nombre; 
+  nombre = input(mensaje).strip()
+  while len(nombre)==0:
+    print("El nombre no puede estar vacío")
+    nombre = input(mensaje).strip()
+  return nombre
 
 
 def preguntarOtraPartida():
-  respuesta = ("¿Quieres jugar otra partida?(s/n)")
-  
-  while(respuesta!="s" and respuesta!="n"):
-    print("Responde para si, s y responde para No, n");
-    respuesta = print("¿Quieres jugar otra partida(s/n):").strip().lower();
-
+  respuesta = input("¿Quieres jugar otra partida?(s/n): ").strip().lower()
+  while respuesta != "s" and respuesta != "n":
+    print("Responde 's' para sí o 'n' para no.")
+    respuesta = input("¿Quieres jugar otra partida?(s/n): ").strip().lower()
   return respuesta == "s"
+
+
+def jugar_partida(nombre_jugador1, nombre_jugador2):
+  tablero = crear_tablero()
+
+  ficha_actual = FICHA_0
+  nombre_actual = nombre_jugador1
+  partida_acabada = False 
+
+  #Repetimos turnos hasta que la partida acabe
+  while not partida_acabada:
+    mostrar_tablero(tablero)
+    print(f"Turno de {nombre_actual}({simbolo_ficha(ficha_actual)})")
+
+    colocada = False
+    #Pedimos posicion hasta que se pueda colocar la ficha
+    while not colocada:
+      fila = pedir_numero("Fila(1-3): ", 1, TAMANIO)
+      columna = pedir_numero("Columna (1-3): ",1, TAMANIO)
+      colocada = colocar_ficha(tablero,ficha_actual,fila-1,columna-1)
+      if not colocada:
+        print("Esa casilla ya está ocupada. Elige otra")
+    #Compruebo si este movimiento ha hecho 3 en raya
+    if hay_ganador(tablero):
+      mostrar_tablero(tablero)
+      print(f"{nombre_actual} ha ganado la partida")
+      partida_acabada = True
+    elif juego_terminado(tablero):
+      mostrar_tablero(tablero)
+      print("Empate, el tablero está completo y nadie ha ganado")
+    else: 
+      if ficha_actual == FICHA_0:
+        ficha_actual = FICHA_X
+        nombre_actual = nombre_jugador2
+      else: 
+        ficha_actual = FICHA_0
+        nombre_actual = nombre_jugador1
+
+# Programa principal
+def main():
+  print("===== TRES EN RAYA =====")
+  nombre_jugador1 = pedirNombre("Nombre del jugador 1 (juega con 0): ")
+  nombre_jugador2 = pedirNombre("Nombre del jugador 2 (juega con X): ")
+
+  seguir_jugando = True
+  while seguir_jugando:
+    jugar_partida(nombre_jugador1, nombre_jugador2)
+    seguir_jugando = preguntarOtraPartida()
+
+  print("¡Gracias por jugar!")
+
+
+# Llamamos a la función principal (esto va suelto, sin sangría)
+main()
