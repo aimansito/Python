@@ -10,15 +10,11 @@ def area_perimetro(radio):
     area = math.pi * radio ** 2
     # Perímetro = 2 * pi * r
     perimetro = 2 * math.pi * radio
-    # Devolvemos los dos valores
     return area, perimetro
 
 
-# Pedimos el radio
 radio = float(input("Introduce el radio: "))
-# Llamamos a la función y guardamos los resultados
 area, perimetro = area_perimetro(radio)
 # Mostramos el área con 2 decimales
 print(f"Área: {area:.2f}")
-# Mostramos el perímetro con 2 decimales
 print(f"Perímetro: {perimetro:.2f}")

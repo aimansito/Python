@@ -9,7 +9,6 @@ def mcd(a, b):
         a, b = b, a
     # Calculamos el resto de dividir el mayor entre el menor
     resto = a % b
-    # Mientras la división no sea exacta
     while resto != 0:
         # El divisor pasa a ser el dividendo
         a = b
@@ -21,15 +20,9 @@ def mcd(a, b):
     return b
 
 
-# Pedimos el primer número
 num1 = int(input("Introduce el primer número: "))
-# Pedimos el segundo número
 num2 = int(input("Introduce el segundo número: "))
-# Si alguno es 0 o negativo, el método no se aplica
 if num1 <= 0 or num2 <= 0:
-    # Avisamos del error
     print("Los números deben ser enteros positivos")
-# Si son válidos
 else:
-    # Mostramos el MCD
     print(f"El MCD de {num1} y {num2} es {mcd(num1, num2)}")
