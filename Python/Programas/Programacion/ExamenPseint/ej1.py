@@ -32,3 +32,15 @@ def cifrar(mensaje, n):
 
 def descifrar(mensaje, n):
     return cifrar(mensaje, 26-n)
+
+
+print("Bienvenido al programa Cifrado Cesar")
+opcion = 0
+while opcion !=3:
+    mensaje = input("Introduzca el mensaje a cifrar/descifrar: ")
+    n = pedirNumero("Introduzca el valor de la clave[1-25]: ", 1, 25)
+    opcion = pedirNumero("Introduzca la opción deseada(1-cifrar,2-descifrar,3-salir): ",1,3)
+    if opcion == 1:
+        print("El mensaje cifrado es: ",cifrar(mensaje,n))
+    elif opcion == 2:
+        print("El mensaje descifrado es: ",descifrar(mensaje,n))
